@@ -15,7 +15,7 @@
 ## Next
 
 - [ ] Human playtest on a physical phone and with a screen reader
-- [ ] Cover art, hero image and screenshots for the catalogue manifest
+- [ ] Cover art, hero image and screenshots for the catalogue manifest (first cover added 18 December in `media/`; screenshots and logo still open)
 - [ ] Hard mode (revealed letters must be reused)
 - [ ] Separate the answer list from the accepted-guess list
 - [ ] Hub intake as an unlisted game, then a listing decision

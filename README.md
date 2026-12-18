@@ -113,3 +113,7 @@ The game speaks hub bridge version 1 (`public/hub-bridge.js` in the hub repo). I
 - Controls: keyboard, mouse, touch. Single player. Portrait or landscape.
 
 Drop `index.html` on any static host. No install step.
+
+## Cover art
+
+`media/cover.webp` is the catalogue cover (1586 × 992, title baked in). `media/cover.svg` is its editable source, drawn in code with no third-party art or fonts embedded. The manifest points at `/media/rokumon-word/cover.webp`, so hub intake copies the file to `public/media/rokumon-word/` in the hub repository. Not yet approved as final art.
