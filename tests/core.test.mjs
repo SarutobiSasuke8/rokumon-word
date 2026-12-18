@@ -24,6 +24,26 @@ test('word list: five capital letters each', () => {
   for (const word of core.WORDS) assert.match(word, /^[A-Z]{5}$/);
 });
 
+test('guess list: wider than the answers, well formed, and never a source of answers', () => {
+  const guesses = core.GUESS_SET;
+  assert.ok(guesses.size >= 5000, `only ${guesses.size} accepted guesses`);
+  for (const word of guesses) assert.match(word, /^[A-Z]{5}$/);
+  for (const word of core.WORDS) assert.ok(guesses.has(word), `${word} is an answer but not an accepted guess`);
+  // Ordinary words the old 502-word list refused, plus both spellings where they differ.
+  for (const word of ['PIZZA', 'JUICE', 'LEMON', 'BLADE', 'GHOST', 'NINJA', 'FIBRE', 'FIBER', 'METRE', 'METER']) {
+    assert.equal(core.isValidGuess(word), true, word);
+  }
+  for (const bad of ['ZZZZZ', 'QWERT', 'pizza', 'PIZZ', 'PIZZAS', '', null, 12345]) {
+    assert.equal(core.isValidGuess(bad), false, String(bad));
+  }
+  // The daily word and practice words still come only from the hand-picked answers.
+  const answers = new Set(core.WORDS);
+  for (let day = 1; day <= 28; day++) {
+    assert.ok(answers.has(core.dailyWordFor(`2027-02-${String(day).padStart(2, '0')}`)));
+  }
+  for (let i = 0; i < 50; i++) assert.ok(answers.has(core.randomWord(() => i / 50)));
+});
+
 test('evaluate: exact matches, misplaced letters and repeats', () => {
   assert.deepEqual(plain(core.evaluate('CRANE', 'CRANE')), grid('ccccc')[0]);
   assert.deepEqual(plain(core.evaluate('TRACE', 'CRANE')), grid('accpc')[0]);

@@ -6,7 +6,7 @@ A daily five-letter word puzzle for the Rokumon catalogue. One shared word each 
 
 1. Open `index.html` in a browser, or let the hub load it in an iframe.
 2. You have six guesses at a five-letter word.
-3. Every guess has to be in the in-game word list. Submit with Enter, or tap the on-screen Enter key.
+3. Every guess has to be a word the game knows (about 5,100 of them). Submit with Enter, or tap the on-screen Enter key.
 4. After a guess, each tile flips. Gold has a bar along the bottom, violet a pale frame, and ink a hatch, so the three states still read if the colours are hard to tell apart:
    - **Gold** — right letter, right place
    - **Violet** — the letter is in the word, wrong place
@@ -74,7 +74,7 @@ Not yet checked with a real screen reader or on a physical phone.
 
 ## Known limits
 
-- **Small word list.** Answers and accepted guesses share one list of 502 words, so many ordinary words (for example BLADE, GHOST, NINJA) are refused as "Not in word list". This is the biggest thing holding the game back. Fixing it needs a larger guess list from a source whose licence allows shipping it.
+- **Answers are a short list.** The daily and practice words come from 502 hand-picked words, so a regular player will start to see repeats. Accepted guesses are much wider: 5,139 words, built from the SCOWL word lists (levels 10 to 60, British and American spellings). Very rare words are still refused. Rebuild with `npm run build:guesses`; the licence notice is in `THIRD-PARTY-NOTICES.md`.
 - **Local midnight.** Players in different time zones get the new word at different moments, and changing the device clock changes the day.
 - **The share grid** uses green, yellow and black squares, not the game's own gold and violet.
 

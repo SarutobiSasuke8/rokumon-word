@@ -9,7 +9,7 @@
 - [x] Enter on a focused button works that button
 - [x] Screen-reader labels on tiles and keys, spoken guess results, focus kept in the how-to dialog
 - [x] Logic tests, page tests and a browser smoke test, run in CI
-- [ ] Larger list of accepted guesses from a licence-clean source (502 words today, so common words are refused)
+- [x] Larger list of accepted guesses from a licence-clean source (5,139 words from SCOWL levels 10 to 60; answers unchanged at 502)
 - [ ] Decide the share grid: keep green and yellow squares, or use the game's own gold and violet
 
 ## Next
@@ -17,7 +17,8 @@
 - [ ] Human playtest on a physical phone and with a screen reader
 - [ ] Cover art, hero image and screenshots for the catalogue manifest
 - [ ] Hard mode (revealed letters must be reused)
-- [ ] Separate the answer list from the accepted-guess list
+- [x] Separate the answer list from the accepted-guess list
+- [ ] Grow the answer list past 502 hand-picked words
 - [ ] Hub intake as an unlisted game, then a listing decision
 
 ## Later
