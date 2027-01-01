@@ -683,6 +683,12 @@
       transition: transform 160ms ease;
     }
     .switch[aria-checked="true"] i { transform: translateX(18px); }
+    /* Keep the scored board legible when the result card takes over the keyboard. */
+    @media (max-height: 760px) {
+      .result .ribbon { display: none; }
+      .board-wrap:has(+ .dock .result:not([hidden])) :is(.board, .row) { gap: 3px; }
+      .board-wrap:has(+ .dock .result:not([hidden])) .tile.cell { font-size: min(1.3rem, 9cqb); }
+    }
     @media (max-height: 700px) {
       .app > .stats, .subhead { display: none; }
     }
