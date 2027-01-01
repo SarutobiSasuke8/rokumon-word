@@ -110,6 +110,16 @@ try {
   await check('narrow phone 320x568: fits without sideways scroll', async () => {
     const { context, page, problems } = await openPage(browser, { viewport: { width: 320, height: 568 }, hasTouch: true, isMobile: true });
     expect(await noSidewaysScroll(page), 'page scrolls sideways at 320px');
+    await tapWord(page, 'PIZZA', 0);
+    for (let i = 0; i < 5; i++) await page.tap('.key[data-letter="Z"]');
+    await page.tap('#key-enter');
+    await page.waitForSelector('#toast.show');
+    expect(await page.textContent('#toast') === 'Not in word list', 'invalid word was not rejected');
+    const toast = await page.locator('#toast').boundingBox();
+    const board = await page.locator('#board').boundingBox();
+    expect(toast.y >= 0 && toast.y + toast.height <= board.y, 'message covers clues or leaves the screen');
+    expect(await lettersOf(page, 1) === 'ZZZZZ' && await page.locator('#board .revealed').count() === 5,
+      'invalid guess changed the scored rows');
     await page.tap('#info-btn');
     await page.waitForSelector('#info:not([hidden])');
     expect(await noSidewaysScroll(page), 'how-to dialog scrolls sideways at 320px');
@@ -144,6 +154,11 @@ try {
     await page.focus('#btn-practice');
     await page.keyboard.press('Enter');
     expect((await page.getAttribute('#btn-practice', 'aria-selected')) === 'true', 'Enter on the Practice button did not switch mode');
+    await page.keyboard.type('pizza');
+    await page.keyboard.press('Enter');
+    await page.waitForSelector('#board .row:first-child .revealed', { timeout: 3000 });
+    await waitForRow(page, 0);
+    expect(await lettersOf(page, 0) === 'PIZZA', 'Enter restarted Practice instead of scoring PIZZA');
     await page.focus('#info-btn');
     const outline = await page.$eval('#info-btn', (b) => getComputedStyle(b).outlineStyle);
     expect(outline !== 'none' || (await page.$eval('#info-btn', (b) => b.matches(':focus'))), 'focused control has no outline');
